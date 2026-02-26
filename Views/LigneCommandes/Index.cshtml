@@ -1,0 +1,65 @@
+﻿@model IEnumerable<gestionVenteFact.Models.LigneCommande>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Quantite)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PrixUnitaireHT)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tva)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remise)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdCMD)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdPR)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Quantite)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PrixUnitaireHT)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tva)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remise)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdCMD)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPR)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdLC">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdLC">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdLC">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

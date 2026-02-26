@@ -1,0 +1,153 @@
+﻿@model gestionVenteFact.Models.Commande
+
+@{
+    ViewData["Title"] = "Créer une Commande";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-gradient-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-shopping-cart me-2"></i>
+                        Nouvelle Commande
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            @ViewBag.Error
+                        </div>
+                    }
+                    
+                    @if (ViewBag.Success != null)
+                    {
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            @ViewBag.Success
+                        </div>
+                    }
+                    
+                    <form method="post" action="/Commandes/CreatePost">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-calendar me-2 text-primary"></i>
+                                    Date de la Commande
+                                </label>
+                                <input type="datetime-local" name="DateCMD" 
+                                       value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" 
+                                       class="form-control form-control-lg" />
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-info-circle me-2 text-info"></i>
+                                    Statut de la Commande
+                                </label>
+                                <select name="Status" class="form-select form-select-lg">
+                                    <option value="En cours">En cours</option>
+                                    <option value="Payée">Payée</option>
+                                    <option value="Annulée">Annulée</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-user me-2 text-success"></i>
+                                    Client Associé
+                                </label>
+                                <select name="ClientIdCL" class="form-select form-select-lg">
+                                    <option value="">-- Sélectionner un client --</option>
+                                    @if (ViewBag.Clients != null)
+                                    {
+                                        @foreach (var client in ViewBag.Clients as SelectList)
+                                        {
+                                            <option value="@client.Value">@client.Text</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a href="/Commandes/Index" 
+                                       class="btn btn-outline-secondary btn-lg">
+                                        <i class="fas fa-arrow-left me-2"></i>
+                                        Retour à la liste
+                                    </a>
+                                    <button type="submit" 
+                                            class="btn btn-success btn-lg">
+                                        <i class="fas fa-plus me-2"></i>
+                                        Créer la commande
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border-radius: 1rem 1rem 0 0;
+    }
+    
+    .form-label {
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 0.5rem;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+    
+    .btn {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+    }
+    
+    .btn-success:hover {
+        background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 0.25rem 0.5rem rgba(40, 167, 69, 0.3);
+    }
+    
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+    }
+</style>

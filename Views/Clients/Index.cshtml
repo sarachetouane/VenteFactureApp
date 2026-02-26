@@ -1,0 +1,222 @@
+﻿@model IEnumerable<gestionVenteFact.Models.Client>
+
+@{
+    ViewData["Title"] = "Gestion des Clients";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users me-2"></i>
+                        Annuaire des Clients
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <a asp-action="Create" class="btn btn-primary">
+                                <i class="fas fa-user-plus me-2"></i>
+                                Nouveau Client
+                            </a>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-secondary" onclick="window.print()">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" onclick="exportToExcel()">
+                                    <i class="fas fa-file-excel"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    @if (!Model.Any())
+                    {
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Aucun client trouvé. 
+                            <a asp-action="Create" class="alert-link">Ajouter le premier client</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="text-center">
+                                            <i class="fas fa-hashtag"></i> ID
+                                        </th>
+                                        <th class="text-center">
+                                            <i class="fas fa-user"></i> Nom
+                                        </th>
+                                        <th class="text-center">
+                                            <i class="fas fa-envelope"></i> Email
+                                        </th>
+                                        <th class="text-center">
+                                            <i class="fas fa-phone"></i> Téléphone
+                                        </th>
+                                        <th class="text-center">
+                                            <i class="fas fa-map-marker-alt"></i> Adresse
+                                        </th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr class="align-middle">
+                                            <td class="text-center fw-bold">
+                                                <span class="badge bg-primary text-white">
+                                                    #@item.IdCL
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div>
+                                                    <strong>@item.Nom</strong>
+                                                    @if (!string.IsNullOrEmpty(item.Telephone))
+                                                    {
+                                                        <span class="text-muted ms-2">
+                                                            <i class="fas fa-info-circle"></i> 
+                                                            @item.Telephone
+                                                        </span>
+                                                    }
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.Email))
+                                                {
+                                                    <span class="badge bg-info text-white">
+                                                        <i class="fas fa-envelope me-1"></i>
+                                                        @item.Email
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">
+                                                        <i class="fas fa-envelope-slash me-1"></i>
+                                                        Non spécifié
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.Telephone))
+                                                {
+                                                    <span class="badge bg-success text-white">
+                                                        <i class="fas fa-phone me-1"></i>
+                                                        @item.Telephone
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">
+                                                        <i class="fas fa-phone-slash me-1"></i>
+                                                        Non spécifié
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <span class="text-muted small">
+                                                    @(item.Adresse?.Length > 30 ? item.Adresse.Substring(0, 30) + "..." : item.Adresse ?? "Non spécifiée")
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="btn-group" role="group">
+                                                    <a asp-action="Details" asp-route-id="@item.IdCL" 
+                                                       class="btn btn-sm btn-outline-info" title="Voir les détails">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <a asp-action="Edit" asp-route-id="@item.IdCL" 
+                                                       class="btn btn-sm btn-outline-warning" title="Modifier">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    <a asp-action="Delete" asp-route-id="@item.IdCL" 
+                                                       class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-md-4">
+                                <div class="alert alert-light">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Total:</strong> @Model.Count() client(s)
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert alert-success">
+                                    <i class="fas fa-envelope me-2"></i>
+                                    <strong>Avec email:</strong> @Model.Count(c => !string.IsNullOrEmpty(c.Email))
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-phone me-2"></i>
+                                    <strong>Avec téléphone:</strong> @Model.Count(c => !string.IsNullOrEmpty(c.Telephone))
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function exportToExcel() {
+            alert('Fonction d\'exportation Excel à implémenter');
+        }
+    </script>
+}
+
+<style>
+    .table th {
+        border-top: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+    }
+    
+    .table td {
+        vertical-align: middle;
+        padding: 0.75rem;
+    }
+    
+    .badge {
+        font-size: 0.75em;
+    }
+    
+    .card-header {
+        border-bottom: 3px solid #0d6efd;
+    }
+    
+    .btn-group .btn {
+        margin: 0 1px;
+    }
+    
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        cursor: pointer;
+    }
+    
+    .alert {
+        border: none;
+        border-radius: 0.5rem;
+    }
+    
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #0d6efd 0%, #004085 100%);
+    }
+</style>

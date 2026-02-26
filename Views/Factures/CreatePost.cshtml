@@ -1,0 +1,202 @@
+@model gestionVenteFact.Models.Facture
+
+@{
+    ViewData["Title"] = "Créer une Facture";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-gradient-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-invoice me-2"></i>
+                        Nouvelle Facture
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" action="/Factures/CreatePost" id="factureForm">
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="DateFacture" class="form-label fw-bold">
+                                    <i class="fas fa-calendar-alt me-2 text-primary"></i>
+                                    Date de la facture
+                                </label>
+                                <input type="date" 
+                                       name="DateFacture" 
+                                       class="form-control form-control-lg" 
+                                       id="DateFacture"
+                                       required
+                                       max="@DateTime.Today.ToString("yyyy-MM-dd")">
+                                <div class="form-text">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Sélectionnez la date d'émission de la facture
+                                    </small>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="MontantTotal" class="form-label fw-bold">
+                                    <i class="fas fa-euro-sign me-2 text-success"></i>
+                                    Montant total (€)
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">€</span>
+                                    <input type="number" 
+                                           name="MontantTotal" 
+                                           class="form-control form-control-lg" 
+                                           id="MontantTotal"
+                                           step="0.01"
+                                           min="0"
+                                           placeholder="0,00"
+                                           required>
+                                </div>
+                                <div class="form-text">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Entrez le montant total de la facture
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label for="IdCMD" class="form-label fw-bold">
+                                    <i class="fas fa-shopping-cart me-2 text-info"></i>
+                                    Commande associée
+                                </label>
+                                <select name="IdCMD" 
+                                        class="form-select form-select-lg" 
+                                        id="IdCMD"
+                                        required>
+                                    <option value="">-- Sélectionner une commande --</option>
+                                    @if (ViewBag.Commandes != null)
+                                    {
+                                        @foreach (var commande in ViewBag.Commandes)
+                                        {
+                                            <option value="@commande.IdCMD">
+                                                CMD#@commande.IdCMD - @commande.DateCMD.ToString("dd/MM/yyyy")
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                                <div class="form-text">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Sélectionnez la commande à facturer
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <button type="button" 
+                                            class="btn btn-outline-secondary btn-lg" 
+                                            onclick="resetForm()">
+                                        <i class="fas fa-times me-2"></i>
+                                        Annuler
+                                    </button>
+                                    <button type="submit" 
+                                            class="btn btn-success btn-lg">
+                                        <i class="fas fa-save me-2"></i>
+                                        Créer la facture
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function resetForm() {
+            document.getElementById('factureForm').reset();
+        }
+        
+        // Auto-focus sur le premier champ
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('DateFacture').focus();
+        });
+        
+        // Validation en temps réel
+        document.getElementById('MontantTotal').addEventListener('input', function(e) {
+            if (e.target.value < 0) {
+                e.target.setCustomValidity('Le montant ne peut pas être négatif');
+            } else {
+                e.target.setCustomValidity('');
+            }
+        });
+    </script>
+}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border-radius: 1rem 1rem 0 0;
+    }
+    
+    .form-label {
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 0.5rem;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+    
+    .btn {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+    }
+    
+    .btn-success:hover {
+        background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 0.25rem 0.5rem rgba(40, 167, 69, 0.3);
+    }
+    
+    .input-group-text {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-right: none;
+    }
+    
+    .form-text {
+        margin-top: 0.25rem;
+    }
+    
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+    }
+</style>

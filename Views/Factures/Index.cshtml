@@ -1,0 +1,186 @@
+﻿@model IEnumerable<gestionVenteFact.Models.Facture>
+
+@{
+    ViewData["Title"] = "Gestion des Factures";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-invoice me-2"></i>
+                        Liste des Factures
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <a asp-action="CreatePost" class="btn btn-success">
+                                <i class="fas fa-plus me-2"></i>
+                                Nouvelle Facture
+                            </a>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-secondary" onclick="window.print()">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" onclick="exportToExcel()">
+                                    <i class="fas fa-file-excel"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    @if (!Model.Any())
+                    {
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Aucune facture trouvée. 
+                            <a asp-action="CreatePost" class="alert-link">Créer la première facture</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="text-center">
+                                            <i class="fas fa-hashtag"></i> N°
+                                        </th>
+                                        <th class="text-center">
+                                            <i class="fas fa-calendar"></i> Date
+                                        </th>
+                                        <th class="text-center">
+                                            <i class="fas fa-euro-sign"></i> Montant
+                                        </th>
+                                        <th class="text-center">
+                                            <i class="fas fa-shopping-cart"></i> Commande
+                                        </th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr class="align-middle">
+                                            <td class="text-center fw-bold">
+                                                <span class="badge bg-primary text-white">
+                                                    #@item.IdF
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="text-muted">
+                                                    @item.DateFacture.ToString("dd/MM/yyyy")
+                                                </span>
+                                            </td>
+                                            <td class="text-end">
+                                                <span class="badge bg-success text-white fs-6">
+                                                    @item.MontantTotal.ToString("N2") €
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                @if (item.Commande != null)
+                                                {
+                                                    <span class="badge bg-info text-white">
+                                                        CMD#@item.Commande.IdCMD
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">
+                                                        <i class="fas fa-minus"></i>
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="btn-group" role="group">
+                                                    <a asp-action="Details" asp-route-id="@item.IdF" 
+                                                       class="btn btn-sm btn-outline-info" title="Voir les détails">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <a asp-action="Edit" asp-route-id="@item.IdF" 
+                                                       class="btn btn-sm btn-outline-warning" title="Modifier">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    <a asp-action="Delete" asp-route-id="@item.IdF" 
+                                                       class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <div class="alert alert-light">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <strong>Total:</strong> @Model.Count() facture(s)
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <div class="alert alert-success">
+                                    <i class="fas fa-calculator me-2"></i>
+                                    <strong>Montant total:</strong> 
+                                    @Model.Sum(f => f.MontantTotal).ToString("N2") €
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function exportToExcel() {
+            // Fonction pour exporter vers Excel (à implémenter)
+            alert('Fonction d\'exportation Excel à implémenter');
+        }
+    </script>
+}
+
+<style>
+    .table th {
+        border-top: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+    }
+    
+    .table td {
+        vertical-align: middle;
+        padding: 0.75rem;
+    }
+    
+    .badge {
+        font-size: 0.75em;
+    }
+    
+    .card-header {
+        border-bottom: 3px solid #0d6efd;
+    }
+    
+    .btn-group .btn {
+        margin: 0 1px;
+    }
+    
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        cursor: pointer;
+    }
+    
+    .alert {
+        border: none;
+        border-radius: 0.5rem;
+    }
+</style>

@@ -1,0 +1,423 @@
+﻿@{
+    ViewData["Title"] = "Tableau de Bord - Gestion Vente";
+}
+
+<div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="hero-section bg-gradient-primary text-white py-5 mb-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <h1 class="display-3 fw-bold mb-4">
+                            <i class="fas fa-chart-line me-3"></i>
+                            Tableau de Bord
+                        </h1>
+                        <p class="lead mb-4">
+                            Système de gestion commerciale complet pour suivre vos ventes, 
+                            factures et clients
+                        </p>
+                        <div class="hero-stats">
+                            <div class="row text-center">
+                                <div class="col-md-3 mb-3">
+                                    <div class="stat-card">
+                                        <i class="fas fa-file-invoice fa-2x text-success"></i>
+                                        <div class="stat-number" id="facturesCount">0</div>
+                                        <div class="stat-label">Factures</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="stat-card">
+                                        <i class="fas fa-shopping-cart fa-2x text-info"></i>
+                                        <div class="stat-number" id="commandesCount">0</div>
+                                        <div class="stat-label">Commandes</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="stat-card">
+                                        <i class="fas fa-users fa-2x text-primary"></i>
+                                        <div class="stat-number" id="clientsCount">0</div>
+                                        <div class="stat-label">Clients</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="stat-card">
+                                        <i class="fas fa-box fa-2x text-warning"></i>
+                                        <div class="stat-number" id="produitsCount">0</div>
+                                        <div class="stat-label">Produits</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="hero-illustration">
+                            <i class="fas fa-chart-pie fa-3x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="quick-actions py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2 class="text-center mb-4">
+                        <i class="fas fa-bolt me-2"></i>
+                        Actions Rapides
+                    </h2>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a asp-controller="Factures" asp-action="CreatePost" 
+                               class="action-card bg-success text-white">
+                                <i class="fas fa-file-invoice fa-2x mb-2"></i>
+                                <div class="action-title">Nouvelle Facture</div>
+                                <div class="action-desc">Créer une facture</div>
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a asp-controller="Commandes" asp-action="CreatePost" 
+                               class="action-card bg-info text-white">
+                                <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                                <div class="action-title">Nouvelle Commande</div>
+                                <div class="action-desc">Enregistrer une commande</div>
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a asp-controller="Produits" asp-action="Create" 
+                               class="action-card bg-warning text-white">
+                                <i class="fas fa-box fa-2x mb-2"></i>
+                                <div class="action-title">Nouveau Produit</div>
+                                <div class="action-desc">Ajouter un produit</div>
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a asp-controller="Clients" asp-action="Create" 
+                               class="action-card bg-primary text-white">
+                                <i class="fas fa-user-plus fa-2x mb-2"></i>
+                                <div class="action-title">Nouveau Client</div>
+                                <div class="action-desc">Enregistrer un client</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="recent-activity py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 class="mb-4">
+                        <i class="fas fa-history me-2"></i>
+                        Activité Récente
+                    </h2>
+                    <div class="activity-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-success">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6>Bienvenue sur le système</h6>
+                                <p class="text-muted mb-0">Utilisez le menu ci-dessus pour gérer votre activité commerciale</p>
+                                <small class="text-success">
+                                    <i class="fas fa-clock me-1"></i>
+                                    Maintenant
+                                </small>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-info">
+                                <i class="fas fa-info"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6>Système modernisé</h6>
+                                <p class="text-muted mb-0">Interface moderne et responsive avec des couleurs claires</p>
+                                <small class="text-info">
+                                    <i class="fas fa-clock me-1"></i>
+                                    Aujourd'hui
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="info-card">
+                        <h5>
+                            <i class="fas fa-lightbulb me-2"></i>
+                            Conseil Rapide
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Utilisez les raccourcis clavier
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-mouse-pointer text-info me-2"></i>
+                                Cliquez sur les cartes pour naviguer
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-mobile-alt text-warning me-2"></i>
+                                Design 100% responsive
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Charger les statistiques depuis l'API
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+                
+                document.getElementById('facturesCount').textContent = stats.factures || 0;
+                document.getElementById('commandesCount').textContent = stats.commandes || 0;
+                document.getElementById('clientsCount').textContent = stats.clients || 0;
+                document.getElementById('produitsCount').textContent = stats.produits || 0;
+            } catch (error) {
+                console.error('Erreur de chargement des statistiques:', error);
+            }
+        }
+        
+        // Charger les statistiques au chargement de la page
+        document.addEventListener('DOMContentLoaded', loadStats);
+        
+        // Animation des compteurs
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / duration;
+            const timer = setInterval(() => {
+                start += increment;
+                element.textContent = Math.floor(start);
+                if (start >= target) {
+                    clearInterval(timer);
+                }
+            }, 10);
+        }
+        
+        // Animer les compteurs quand ils deviennent visibles
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        const finalValue = parseInt(counter.textContent);
+                        if (finalValue > 0) {
+                            animateCounter(counter, finalValue, 1000);
+                        }
+                    });
+                }
+            });
+        });
+        
+        document.querySelectorAll('.stat-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+}
+
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(135deg, #0d6efd 0%, #004085 100%);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 200%;
+        height: 100%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:rgb(255,255,255);stop-opacity:0.1" /><stop offset="100%" style="stop-color:rgb(255,255,255);stop-opacity:0" /></linearGradient></defs><polygon fill="url(%23grad1)" points="50,0 100,0 75,100 100,50 0,0 100" /></svg>') no-repeat;
+        animation: wave 15s linear infinite;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .hero-illustration {
+        font-size: 8rem;
+        opacity: 0.3;
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .hero-stats {
+        margin-top: 2rem;
+    }
+    
+    .stat-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+    
+    /* Quick Actions */
+    .quick-actions {
+        background: #f8f9fa;
+    }
+    
+    .action-card {
+        display: block;
+        padding: 2rem;
+        border-radius: 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .action-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1));
+        transition: all 0.5s ease;
+    }
+    
+    .action-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+    }
+    
+    .action-card:hover::before {
+        left: 100%;
+    }
+    
+    .action-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    
+    .action-desc {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    
+    /* Recent Activity */
+    .recent-activity {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+    
+    .activity-timeline {
+        position: relative;
+        padding-left: 2rem;
+    }
+    
+    .activity-timeline::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 2px;
+        background: linear-gradient(180deg, #0d6efd 0%, #004085 100%);
+    }
+    
+    .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .timeline-marker {
+        position: absolute;
+        left: -1rem;
+        top: 0.5rem;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+    }
+    
+    .timeline-content {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        margin-left: 2rem;
+    }
+    
+    .info-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Animations */
+    @@keyframes wave {
+        0% { transform: translateX(-100%) translateY(0) rotate(0deg); }
+        50% { transform: translateX(0%) translateY(-20px) rotate(180deg); }
+        100% { transform: translateX(100%) translateY(0) rotate(360deg); }
+    }
+    
+    @@keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .hero-content {
+            text-align: center;
+        }
+        
+        .hero-stats {
+            margin-top: 1rem;
+        }
+        
+        .action-card {
+            padding: 1.5rem;
+        }
+        
+        .timeline-item {
+            padding-left: 1rem;
+        }
+    }
+</style>

@@ -1,0 +1,206 @@
+﻿@model gestionVenteFact.Models.Facture
+
+@{
+    ViewData["Title"] = "Détails de la Facture";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-gradient-info text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-invoice me-2"></i>
+                        Détails de la Facture #@Model.IdF
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="alert alert-primary">
+                                <i class="fas fa-hashtag me-2"></i>
+                                <strong>Numéro:</strong> #@Model.IdF
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-success">
+                                <i class="fas fa-calendar me-2"></i>
+                                <strong>Date:</strong> @Model.DateFacture.ToString("dd MMMM yyyy")
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center">
+                                        <i class="fas fa-euro-sign text-success me-2"></i>
+                                        Montant Total
+                                    </h5>
+                                    <div class="display-4 text-center text-success fw-bold">
+                                        @Model.MontantTotal.ToString("N2") €
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header bg-secondary text-white">
+                                    <h6 class="mb-0">
+                                        <i class="fas fa-shopping-cart me-2"></i>
+                                        Commande Associée
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    @if (Model.Commande != null)
+                                    {
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <p class="mb-1">
+                                                    <strong>Numéro Commande:</strong> 
+                                                    <span class="badge bg-info text-white">#@Model.Commande.IdCMD</span>
+                                                </p>
+                                                <p class="mb-1">
+                                                    <strong>Date Commande:</strong> 
+                                                    @Model.Commande.DateCMD.ToString("dd MMMM yyyy")
+                                                </p>
+                                                <p class="mb-1">
+                                                    <strong>Statut:</strong> 
+                                                    <span class="badge bg-warning text-dark">@Model.Commande.Status</span>
+                                                </p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <p class="mb-1">
+                                                    <strong>Client:</strong> 
+                                                    @(Model.Commande?.Client?.Nom ?? "Non spécifié")
+                                                </p>
+                                                <p class="mb-1">
+                                                    <strong>Email:</strong> 
+                                                    @(Model.Commande?.Client?.Email ?? "Non spécifié")
+                                                </p>
+                                                <p class="mb-1">
+                                                    <strong>Téléphone:</strong> 
+                                                    @(Model.Commande?.Client?.Telephone ?? "Non spécifié")
+                                                </p>
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="alert alert-warning text-center">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            Aucune commande associée à cette facture
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a asp-action="Edit" asp-route-id="@Model.IdF" 
+                                   class="btn btn-warning btn-lg">
+                                    <i class="fas fa-edit me-2"></i>
+                                    Modifier
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@Model.IdF" 
+                                   class="btn btn-danger btn-lg">
+                                    <i class="fas fa-trash me-2"></i>
+                                    Supprimer
+                                </a>
+                                <a asp-action="Index" 
+                                   class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    Retour à la liste
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Animation au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        border-radius: 1rem 1rem 0 0;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+        font-weight: 700;
+    }
+    
+    .badge {
+        font-size: 0.8em;
+        padding: 0.5em 1em;
+    }
+    
+    .alert {
+        border: none;
+        border-radius: 0.75rem;
+        margin-bottom: 1rem;
+    }
+    
+    .btn {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+    }
+    
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+    }
+    
+    .bg-gradient-info {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    }
+    
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    }
+    
+    .bg-light {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    }
+</style>

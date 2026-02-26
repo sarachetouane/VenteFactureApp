@@ -1,0 +1,226 @@
+﻿@model gestionVenteFact.Models.Produit
+
+@{
+    ViewData["Title"] = "Ajouter un Produit";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-gradient-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-box me-2"></i>
+                        Nouveau Produit
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" id="produitForm">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Nom" class="form-label fw-bold">
+                                    <i class="fas fa-tag me-2 text-primary"></i>
+                                    Nom du produit
+                                </label>
+                                <input asp-for="Nom" class="form-control form-control-lg" 
+                                       placeholder="Entrez le nom du produit" required />
+                                <span asp-validation-for="Nom" class="text-danger"></span>
+                            </div>
+                            
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Prix" class="form-label fw-bold">
+                                    <i class="fas fa-euro-sign me-2 text-success"></i>
+                                    Prix unitaire (€)
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">€</span>
+                                    <input asp-for="Prix" class="form-control form-control-lg" 
+                                           type="number" step="0.01" min="0" 
+                                           placeholder="0,00" required />
+                                </div>
+                                <span asp-validation-for="Prix" class="text-danger"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label asp-for="Description" class="form-label fw-bold">
+                                    <i class="fas fa-align-left me-2 text-info"></i>
+                                    Description
+                                </label>
+                                <textarea asp-for="Description" class="form-control form-control-lg" 
+                                          rows="4" placeholder="Décrivez le produit..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                                <div class="form-text">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Décrivez les caractéristiques du produit
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="QuantiteStock" class="form-label fw-bold">
+                                    <i class="fas fa-warehouse me-2 text-warning"></i>
+                                    Quantité en stock
+                                </label>
+                                <div class="input-group">
+                                    <input asp-for="QuantiteStock" class="form-control form-control-lg" 
+                                           type="number" min="0" 
+                                           placeholder="0" required />
+                                    <span class="input-group-text">
+                                        <i class="fas fa-boxes"></i> Unités
+                                    </span>
+                                </div>
+                                <span asp-validation-for="QuantiteStock" class="text-danger"></span>
+                                <div class="form-text">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Quantité disponible en stock
+                                    </small>
+                                </div>
+                            </div>
+                            
+
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="stockAlert" checked>
+                                    <label class="form-check-label" for="stockAlert">
+                                        <i class="fas fa-bell me-2"></i>
+                                        Alerte stock bas
+                                    </label>
+                                </div>
+                                <div class="form-text">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle"></i> 
+                                        Notifier quand le stock est faible
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <button type="button" 
+                                            class="btn btn-outline-secondary btn-lg" 
+                                            onclick="resetForm()">
+                                        <i class="fas fa-times me-2"></i>
+                                        Annuler
+                                    </button>
+                                    <button type="submit" 
+                                            class="btn btn-success btn-lg">
+                                        <i class="fas fa-save me-2"></i>
+                                        Ajouter le produit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function resetForm() {
+            document.getElementById('produitForm').reset();
+        }
+        
+        // Auto-focus sur le premier champ
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('Nom').focus();
+        });
+        
+        // Validation en temps réel
+        document.getElementById('Prix').addEventListener('input', function(e) {
+            if (e.target.value < 0) {
+                e.target.setCustomValidity('Le prix ne peut pas être négatif');
+            } else {
+                e.target.setCustomValidity('');
+            }
+        });
+        
+        document.getElementById('QuantiteStock').addEventListener('input', function(e) {
+            if (e.target.value < 0) {
+                e.target.setCustomValidity('La quantité ne peut pas être négative');
+            } else {
+                e.target.setCustomValidity('');
+            }
+        });
+    </script>
+}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border-radius: 1rem 1rem 0 0;
+    }
+    
+    .form-label {
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 0.5rem;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+    
+    .btn {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+    }
+    
+    .btn-success:hover {
+        background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 0.25rem 0.5rem rgba(40, 167, 69, 0.3);
+    }
+    
+    .input-group-text {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-right: none;
+    }
+    
+    .form-text {
+        margin-top: 0.25rem;
+    }
+    
+    .form-switch {
+        padding: 1rem;
+    }
+    
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+    }
+</style>

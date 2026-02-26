@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Gestion Ventes</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand">Gestion Ventes</a>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" asp-controller="Clients" asp-action="Index">Clients</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Produits" asp-action="Index">Produits</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Commandes" asp-action="Index">Commandes</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Factures" asp-action="Index">Factures</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <!-- jQuery must be loaded before jquery.validate and jquery.validate.unobtrusive -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Debug temporaire — supprimer après vérification
+        try {
+            console.log("DEBUG: layout chargé à", new Date().toISOString());
+            console.log("DEBUG: jQuery présent ?", typeof jQuery !== "undefined");
+            console.log("DEBUG: bootstrap présent ?", typeof bootstrap !== "undefined");
+            window.addEventListener("load", () => console.log("DEBUG: window.load"));
+        } catch (e) {
+            console.error("DEBUG: erreur lors du test console", e);
+        }
+    </script>
+
+    @RenderSection("Scripts", required: false)
+
+    @if (TempData["Success"] != null) {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+</body>
+</html>

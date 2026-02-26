@@ -1,0 +1,235 @@
+﻿@model gestionVenteFact.Models.Client
+
+@{
+    ViewData["Title"] = "Détails du Client";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-gradient-info text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-user me-2"></i>
+                        Détails du Client #@Model.IdCL
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="alert alert-primary">
+                                <i class="fas fa-building me-2"></i>
+                                <strong>Entreprise:</strong> 
+                                <span class="badge bg-primary text-white fs-6">@Model.Nom</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-center mb-3">
+                                        <i class="fas fa-id-card text-info me-2"></i>
+                                        Informations de Contact
+                                    </h6>
+                                    <div class="info-item">
+                                        <i class="fas fa-phone text-primary me-2"></i>
+                                        <strong>Téléphone:</strong> 
+                                        @(Model.Telephone ?? "Non spécifié")
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="fas fa-envelope text-success me-2"></i>
+                                        <strong>Email:</strong> 
+                                        @(Model.Email ?? "Non spécifié")
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-center mb-3">
+                                        <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                                        Adresse
+                                    </h6>
+                                    <div class="info-item">
+                                        <i class="fas fa-home text-warning me-2"></i>
+                                        <strong>Adresse:</strong> 
+                                        @(Model.Adresse ?? "Non spécifiée")
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card bg-gradient-light">
+                                <div class="card-body">
+                                    <h6 class="card-title text-center mb-3">
+                                        <i class="fas fa-chart-line text-secondary me-2"></i>
+                                        Statistiques du Client
+                                    </h6>
+                                    <div class="row text-center">
+                                        <div class="col-md-4">
+                                            <div class="stat-box">
+                                                <i class="fas fa-shopping-cart text-info fa-2x mb-2"></i>
+                                                <div class="stat-number">
+                                                    @(Model.Commandes?.Count ?? 0)
+                                                </div>
+                                                <div class="stat-label">Commandes</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="stat-box">
+                                                <i class="fas fa-file-invoice text-success fa-2x mb-2"></i>
+                                                <div class="stat-number">
+                                                    @(Model.Commandes?.Count(c => c.Facture != null) ?? 0)
+                                                </div>
+                                                <div class="stat-label">Factures</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="stat-box">
+                                                <i class="fas fa-euro-sign text-warning fa-2x mb-2"></i>
+                                                <div class="stat-number">
+                                                    @(Model.Commandes?.Where(c => c.Facture != null).Sum(c => c.Facture.MontantTotal) ?? 0)€
+                                                </div>
+                                                <div class="stat-label">Total Achats</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a asp-action="Edit" asp-route-id="@Model.IdCL" 
+                                   class="btn btn-warning btn-lg">
+                                    <i class="fas fa-edit me-2"></i>
+                                    Modifier
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@Model.IdCL" 
+                                   class="btn btn-danger btn-lg">
+                                    <i class="fas fa-trash me-2"></i>
+                                    Supprimer
+                                </a>
+                                <a asp-action="Index" 
+                                   class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    Retour à la liste
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        border-radius: 1rem 1rem 0 0;
+    }
+    
+    .alert {
+        border: none;
+        border-radius: 0.75rem;
+        margin-bottom: 1rem;
+    }
+    
+    .badge {
+        font-size: 0.9em;
+        padding: 0.5em 1em;
+    }
+    
+    .info-item {
+        margin-bottom: 1rem;
+        padding: 0.5rem;
+        background: white;
+        border-radius: 0.5rem;
+        border-left: 4px solid #0d6efd;
+    }
+    
+    .stat-box {
+        padding: 1rem;
+        background: white;
+        border-radius: 0.75rem;
+        margin-bottom: 1rem;
+        transition: transform 0.3s ease;
+    }
+    
+    .stat-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0d6efd;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        color: #6c757d;
+        font-weight: 600;
+    }
+    
+    .btn {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-warning {
+        background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+        border: none;
+    }
+    
+    .btn-warning:hover {
+        background: linear-gradient(135deg, #e0a800 0%, #dc6502 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 0.25rem 0.5rem rgba(255, 193, 7, 0.3);
+    }
+    
+    .btn-danger {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        border: none;
+    }
+    
+    .btn-danger:hover {
+        background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 0.25rem 0.5rem rgba(220, 53, 69, 0.3);
+    }
+    
+    .bg-light {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    }
+    
+    .bg-gradient-light {
+        background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);
+    }
+    
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+    }
+</style>

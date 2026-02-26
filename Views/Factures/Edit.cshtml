@@ -1,0 +1,137 @@
+﻿@model gestionVenteFact.Models.Facture
+
+@{
+    ViewData["Title"] = "Modifier une Facture";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-gradient-warning text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-file-invoice me-2"></i>
+                        Modifier la Facture #@Model.IdF
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        <input type="hidden" asp-for="IdF" />
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DateFacture" class="form-label fw-bold">
+                                    <i class="fas fa-calendar me-2 text-primary"></i>
+                                    Date de la Facture
+                                </label>
+                                <input asp-for="DateFacture" class="form-control form-control-lg" type="date" />
+                                <span asp-validation-for="DateFacture" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="MontantTotal" class="form-label fw-bold">
+                                    <i class="fas fa-euro-sign me-2 text-success"></i>
+                                    Montant Total
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">€</span>
+                                    <input asp-for="MontantTotal" class="form-control form-control-lg" type="number" step="0.01" />
+                                </div>
+                                <span asp-validation-for="MontantTotal" class="text-danger"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label asp-for="IdCMD" class="form-label fw-bold">
+                                    <i class="fas fa-shopping-cart me-2 text-info"></i>
+                                    Commande Associée
+                                </label>
+                                <select asp-for="IdCMD" class="form-select form-select-lg">
+                                    <option value="">-- Sélectionner une commande --</option>
+                                </select>
+                                <span asp-validation-for="IdCMD" class="text-danger"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a asp-action="Index" 
+                                       class="btn btn-outline-secondary btn-lg">
+                                        <i class="fas fa-arrow-left me-2"></i>
+                                        Retour à la liste
+                                    </a>
+                                    <button type="submit" 
+                                            class="btn btn-warning btn-lg">
+                                        <i class="fas fa-save me-2"></i>
+                                        Enregistrer les modifications
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+        border-radius: 1rem 1rem 0 0;
+    }
+    
+    .form-label {
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 0.5rem;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #ffc107;
+        box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+    }
+    
+    .btn {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-warning {
+        background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+        border: none;
+    }
+    
+    .btn-warning:hover {
+        background: linear-gradient(135deg, #e0a800 0%, #dc6502 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 0.25rem 0.5rem rgba(255, 193, 7, 0.3);
+    }
+    
+    .input-group-text {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-right: none;
+    }
+    
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+    }
+</style>
